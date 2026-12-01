@@ -1,6 +1,6 @@
 project(
   'CwAPI3D',
-  version : '33.264.1',
+  version : '33.397.1',
   license : 'MIT',
   meson_version : '>=0.56.0',
 )
