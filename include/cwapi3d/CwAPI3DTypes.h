@@ -221,8 +221,7 @@ namespace CwAPI3D
     spm = 12,
     spm_cambium = 13,
     robot_drive = 14,
-    turbo_drive = 15,
-    speedcut_cambium = 16
+    turbo_drive = 15
   };
 
   /// @enum weinmannMfbVersion
