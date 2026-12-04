@@ -78,6 +78,14 @@ namespace CwAPI3D
       virtual multiLayerSetID getElementMultiLayerSet(elementID aElementId) = 0;
 
       /// @brief Sets the multi layer set id of a cover.
+      /// The cover is resized to the set's thickness: the sum of its layer thicknesses, or the set's
+      /// cover thickness when the set has no layers. The reference side stays in place; a thickness
+      /// of 0 or less leaves the cover unchanged. Modifies the active document and can be undone.
+      /// Visible walls connected to the cover are adapted; hidden ones are not. Each call checks the
+      /// cover against every visible cover, so assigning sets to many covers in a loop gets slower as
+      /// the model grows. The changed elements are only redrawn while auto display refresh is on.
+      /// If the document is not the active window, only the set is assigned and a warning is logged.
+      /// Invalid ids or an unknown set do nothing.
       /// @param[in] aElementId  [@ref elementID] The element id of the cover.
       /// @param[in] aSetId [@ref multiLayerSetID] The multi layer set id.
       /// @par Example:

@@ -636,4 +636,47 @@ namespace CwAPI3D
     user = 2,  ///< Plain user-defined color.
     image = 3  ///< Background image chosen in the graphics options dialog.
   };
+
+  /// @enum dimensionUnit
+  /// @brief The unit in which the texts of a dimension display its distances, as offered by the dimension dialog.
+  /// @since 33.0
+  enum class dimensionUnit : int32_t
+  {
+    invalid = -1,                  ///< Not a unit: returned for an invalid or non-dimension id, rejected by setters.
+    millimeter = 0,                ///< Millimeter, e.g. `1250`.
+    centimeter = 1,                ///< Centimeter, e.g. `125`.
+    meter = 2,                     ///< Meter, e.g. `1.25`.
+    meterCentimeterMillimeter = 3, ///< Meter with centimeters and superscript millimeters (`m.cm^mm`).
+    feetInchFraction = 4,          ///< Feet and inch with fraction, e.g. `1'-3 1/2"`.
+    feetInchDecimal = 5,           ///< Feet and decimal inch, e.g. `1'-3.50"`.
+    inchFraction = 6,              ///< Inch with fraction, e.g. `15 1/2"`.
+    inchDecimal = 7,               ///< Decimal inch, e.g. `15.50"`.
+    decimalFeet = 8,               ///< Decimal feet, e.g. `1.290'`.
+    feet = 9,                      ///< Feet.
+  };
+
+  /// @enum dimensionEndSymbol
+  /// @brief The symbol drawn at both ends of a dimension line, as offered by the dimension dialog.
+  /// @since 33.0
+  enum class dimensionEndSymbol : int32_t
+  {
+    invalid = -1,    ///< Not an end symbol: returned for an invalid or non-dimension id, rejected by setters.
+    none = 0,        ///< No end symbol; the dimension line ends plainly.
+    arrowOpen = 1,   ///< Open arrow (two strokes).
+    arrowHollow = 2, ///< Closed, unfilled arrow.
+    arrowFilled = 3, ///< Closed, filled arrow.
+    slash = 4,       ///< Oblique slash (architectural tick).
+    circle = 5,      ///< Circle.
+  };
+
+  /// @enum dimensionLineType
+  /// @brief How a dimension draws one of its lines (dimension line, anchor lines or trace lines).
+  /// @since 33.0
+  enum class dimensionLineType : int32_t
+  {
+    invalid = -1, ///< Not a line type: returned for an invalid or non-dimension id, rejected by setters.
+    none = 0,     ///< The line is not drawn; valid for anchor and trace lines only, rejected for the dimension line.
+    solid = 1,    ///< The line is drawn solid.
+    dashed = 2,   ///< The line is drawn dashed.
+  };
 }
