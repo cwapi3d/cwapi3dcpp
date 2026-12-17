@@ -9,5 +9,7 @@ sphinx:
   configuration: docs/conf.py
 
 python:
-   install:
-   - requirements: docs/requirements.txt
+  install:
+    - method: uv
+      command: sync
+      path: docs
