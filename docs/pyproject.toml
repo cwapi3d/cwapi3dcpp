@@ -1,0 +1,10 @@
+[project]
+name = "cwapi3dcpp-docs"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "breathe>=4.35.0",
+    "furo>=2024.8.6",
+    "sphinx>=8.0.2",
+    "sphinx-rtd-theme>=3.0.1",
+]
